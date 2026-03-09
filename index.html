@@ -373,9 +373,9 @@
         .problem .section-title { margin-bottom: 4rem; max-width: 600px; }
         .problem-grid { overflow: visible;
             display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
+            gap: 1px; background: var(--divider); border: 1px solid var(--divider); border-radius: 4px;
         }
-        .problem-card { background: var(--paper); padding: 2.5rem 2.8rem; transition: all 0.3s; overflow: visible; border: 1px solid var(--divider); border-radius: 16px; }
+        .problem-card { background: var(--paper); padding: 2.8rem 3rem; transition: all 0.3s; overflow: visible; }
         .problem-card:hover { background: var(--paper-warm); }
         .problem-card .icon { font-size: 1.3rem; margin-bottom: 1.5rem; }
         .problem-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
@@ -391,15 +391,13 @@
         .solution-inner { max-width: 1400px; margin: 0 auto; }
         .solution .section-title { margin-bottom: 1rem; max-width: 540px; }
         .solution-intro { color: var(--ink-light); font-size: 1rem; font-weight: 300; max-width: 540px; line-height: 1.8; margin-bottom: 4rem; }
-        .how-grid { overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .how-grid { overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
         .step {
             overflow: visible;
-            border: 1px solid var(--divider);
-            border-radius: 16px;
-            padding: 2.5rem;
-            background: var(--paper);
+            padding: 2rem 2.5rem 2rem 2.5rem;
+            border-left: 1px solid var(--divider);
         }
-        .step:first-child { }
+        .step:first-child { border-left: none; padding-left: 0; }
         .step-num {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.65rem; font-weight: 300;
@@ -416,7 +414,7 @@
             display: grid; grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
         }
-        .feature-card { border: 1px solid var(--divider); border-radius: 16px; background: var(--paper); padding: 2rem; transition: background 0.3s; }
+        .feature-card { background: var(--paper); padding: 2rem; transition: background 0.3s; }
         .feature-card:hover { background: var(--paper-warm); }
         .feature-card h3 {
             font-family: 'Outfit', sans-serif;
@@ -436,7 +434,7 @@
         .scenes-inner { max-width: 1400px; margin: 0 auto; }
         .scenes .section-title { margin-bottom: 1rem; max-width: 600px; }
         .scenes-intro { color: var(--ink-light); font-size: 1rem; font-weight: 300; max-width: 540px; line-height: 1.8; margin-bottom: 4rem; }
-        .scene-grid { gap: 1.5rem !important; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .scene-grid { overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         .scene-card {
             border-radius: 6px;
             padding: 3rem;
@@ -486,7 +484,7 @@
             display: grid; grid-template-columns: 1fr 1fr;
             gap: 1.5rem;
         }
-        .c-badge { border: 1px solid var(--divider); border-radius: 12px; background: var(--paper); padding: 1.8rem; text-align: center; transition: background 0.3s; }
+        .c-badge { background: var(--paper); padding: 1.8rem; text-align: center; transition: background 0.3s; }
         .c-badge:hover { background: var(--paper-warm); }
         .c-badge .c-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
         .c-badge h4 { font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.1rem; }
@@ -498,9 +496,9 @@
         .audience .section-title { margin-bottom: 4rem; max-width: 480px; }
         .audience-grid { overflow: visible;
             display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
+            gap: 1px; background: var(--divider); border: 1px solid var(--divider); border-radius: 4px;
         }
-        .audience-card { border: 1px solid var(--divider); border-radius: 16px; overflow: visible; background: var(--paper-warm); padding: 2.2rem; transition: background 0.3s; }
+        .audience-card { overflow: visible; background: var(--paper-warm); padding: 2.2rem; transition: background 0.3s; }
         .audience-card:hover { background: var(--paper); }
         .audience-card .emoji { font-size: 1.3rem; margin-bottom: 1rem; }
         .audience-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
@@ -654,60 +652,6 @@
             .hover-img-popup { display: none; }
         }
 
-        /* ===== GLOWING BORDER EFFECT ===== */
-        .glow-card {
-            position: relative;
-            border-radius: 16px;
-            padding: 2px;
-            transition: all 0.3s ease;
-        }
-        .glow-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            background: conic-gradient(
-                from var(--glow-angle, 0deg),
-                transparent 0%,
-                rgba(37, 99, 235, 0.4) 10%,
-                rgba(129, 140, 248, 0.3) 20%,
-                transparent 40%
-            );
-            z-index: -1;
-        }
-        .glow-card:hover::before {
-            opacity: 1;
-            animation: glowSpin 3s linear infinite;
-        }
-        .glow-card.vellum::after { background: rgba(255,255,255,0.95); }
-        .glow-card::after {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            border-radius: 14px;
-            background: var(--paper);
-            z-index: -1;
-        }
-        @keyframes glowSpin {
-            0% { --glow-angle: 0deg; }
-            100% { --glow-angle: 360deg; }
-        }
-        /* Fallback for browsers without @property */
-        @supports not (background: conic-gradient(from 0deg, red, blue)) {
-            .glow-card:hover::before {
-                background: linear-gradient(135deg, rgba(37,99,235,0.2), rgba(129,140,248,0.15), transparent);
-                animation: none;
-            }
-        }
-        /* CSS Houdini for smooth angle animation */
-        @property --glow-angle {
-            syntax: '<angle>';
-            initial-value: 0deg;
-            inherits: false;
-        }
-
         /* ===== ANIMATIONS ===== */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
@@ -729,10 +673,11 @@
             .solution, .compliance, .quote-section, .cta { padding-left: 1.5rem; padding-right: 1.5rem; }
             .problem-grid, .audience-grid, .feature-grid { grid-template-columns: 1fr; }
             .how-grid { grid-template-columns: 1fr; }
-            .step { border: 1px solid var(--divider); border-radius: 16px; padding: 2rem; }
+            .step { border-left: none; border-top: 1px solid var(--divider); padding: 2rem 0; }
+            .step:first-child { border-top: none; }
             .step:first-child { border-top: none; }
             .compliance-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-            .scene-grid { gap: 1.5rem !important; overflow: visible; grid-template-columns: 1fr; }
+            .scene-grid { overflow: visible; grid-template-columns: 1fr; }
             .hero-actions { flex-direction: column; align-items: flex-start; }
             footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
             .logo-sub { display: none; }
@@ -838,15 +783,15 @@
         <div class="section-tag"><div class="tag-line"></div><span>The Problem</span></div>
         <h2 class="section-title">QR codes and badges don&rsquo;t know who&rsquo;s really there</h2>
         <div class="problem-grid">
-            <div class="problem-card has-hover-img glow-card">
+            <div class="problem-card has-hover-img">
                 <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=560&h=360&fit=crop" alt="Students with badges" loading="lazy"></div>
                 <span class="icon">&#x1F504;</span><h3>Buddy scanning</h3><p>Students swap badges or scan QR codes for absent friends. Your attendance system shows everyone present &mdash; but they&rsquo;re not.</p>
             </div>
-            <div class="problem-card has-hover-img glow-card">
+            <div class="problem-card has-hover-img">
                 <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=560&h=360&fit=crop" alt="Lost items on desk" loading="lazy"></div>
                 <span class="icon">&#x1F4F1;</span><h3>Lost &amp; forgotten</h3><p>Badges get lost. Phones die. PINs are forgotten. Every day starts with exceptions and manual workarounds that consume staff time.</p>
             </div>
-            <div class="problem-card has-hover-img glow-card">
+            <div class="problem-card has-hover-img">
                 <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1562016600-ece13e8ba570?w=560&h=360&fit=crop" alt="School at dusk" loading="lazy"></div>
                 <span class="icon">&#x1F319;</span><h3>Night-time blind spots</h3><p>Boarding house evening check-ins rely on physical headcounts. If a student isn&rsquo;t where they should be, you might not know until morning.</p>
             </div>
@@ -860,15 +805,15 @@
             <h2 class="section-title">Identity verified in under one second</h2>
             <p class="solution-intro">NaturalPass adds a hardware verification layer that works alongside your existing attendance software &mdash; confirming it&rsquo;s really them, not just their badge.</p>
             <div class="how-grid">
-                <div class="step has-hover-img glow-card">
+                <div class="step has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=560&h=360&fit=crop" alt="Student walking to school" loading="lazy"></div>
                     <div class="step-num">Step 01</div><h3>Walk up</h3><p>Student approaches the NaturalPass terminal at any entry point &mdash; boarding house, dining hall, classroom, campus gate.</p>
                 </div>
-                <div class="step has-hover-img glow-card">
+                <div class="step has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=560&h=360&fit=crop" alt="Student face verification" loading="lazy"></div>
                     <div class="step-num">Step 02</div><h3>Verified instantly</h3><p>Dual-camera liveness detection confirms identity in under 0.5 seconds. No contact. No badge. No PIN. Just their face.</p>
                 </div>
-                <div class="step has-hover-img glow-card">
+                <div class="step has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=560&h=360&fit=crop" alt="Parent checking phone" loading="lazy"></div>
                     <div class="step-num">Step 03</div><h3>Everyone knows</h3><p>Staff dashboard updates in real time. Parents receive a reassuring notification that their child has arrived safely.</p>
                 </div>
@@ -881,12 +826,12 @@
         <div class="section-tag"><div class="tag-line"></div><span>Capabilities</span></div>
         <h2 class="section-title">Built for schools,<br>not retrofitted</h2>
         <div class="feature-grid">
-            <div class="feature-card glow-card"><h3><span class="fi">&#x26A1;</span> 50,000 face capacity</h3><p>Store the entire school community &mdash; students, staff, and approved visitors &mdash; on a single terminal with room to spare.</p></div>
-            <div class="feature-card glow-card"><h3><span class="fi">&#x1F512;</span> On-device processing</h3><p>Facial templates are stored and matched locally. Biometric data never leaves the terminal &mdash; no cloud, no third-party servers.</p></div>
-            <div class="feature-card glow-card"><h3><span class="fi">&#x1F327;&#xFE0F;</span> IP66 weather-rated</h3><p>Built for outdoor gate installations. Operates in rain, snow, and temperatures from &minus;30&deg;C to 60&deg;C.</p></div>
-            <div class="feature-card glow-card"><h3><span class="fi">&#x1F517;</span> Works with your systems</h3><p>Integrates with leading school management platforms via open API. Designed to complement &mdash; not replace &mdash; your current software.</p></div>
-            <div class="feature-card glow-card"><h3><span class="fi">&#x1F441;&#xFE0F;</span> Anti-spoofing liveness</h3><p>Dual-camera infrared system rejects photos, videos, and masks. Only a real, physically present person passes verification.</p></div>
-            <div class="feature-card glow-card"><h3><span class="fi">&#x1F4F2;</span> Parent notifications</h3><p>Optional instant alerts to parents when their child checks in. Peace of mind for families thousands of miles away.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x26A1;</span> 50,000 face capacity</h3><p>Store the entire school community &mdash; students, staff, and approved visitors &mdash; on a single terminal with room to spare.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x1F512;</span> On-device processing</h3><p>Facial templates are stored and matched locally. Biometric data never leaves the terminal &mdash; no cloud, no third-party servers.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x1F327;&#xFE0F;</span> IP66 weather-rated</h3><p>Built for outdoor gate installations. Operates in rain, snow, and temperatures from &minus;30&deg;C to 60&deg;C.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x1F517;</span> Works with your systems</h3><p>Integrates with leading school management platforms via open API. Designed to complement &mdash; not replace &mdash; your current software.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x1F441;&#xFE0F;</span> Anti-spoofing liveness</h3><p>Dual-camera infrared system rejects photos, videos, and masks. Only a real, physically present person passes verification.</p></div>
+            <div class="feature-card"><h3><span class="fi">&#x1F4F2;</span> Parent notifications</h3><p>Optional instant alerts to parents when their child checks in. Peace of mind for families thousands of miles away.</p></div>
         </div>
     </section>
 
@@ -897,14 +842,14 @@
             <h2 class="section-title">The moments that keep parents awake at night</h2>
             <p class="scenes-intro">Behind every attendance record is a family trusting that their child arrived safely. For parents thousands of miles away, that trust depends on more than a QR code.</p>
             <div class="scene-grid">
-                <div class="scene-card vellum has-hover-img glow-card">
+                <div class="scene-card vellum has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1476900164809-ff19b8ae5968?w=560&h=360&fit=crop" alt="Rainy school morning" loading="lazy"></div>
                     <div class="scene-time">07:45 AM &middot; School Gate</div>
                     <p class="scene-quote">&ldquo;Did she actually make it to school this morning?&rdquo;</p>
                     <p class="scene-body">Rain, traffic, a busy road, a bike ride through town &mdash; every morning, parents simply hope their child arrived. The school register says &ldquo;present&rdquo; by 9am, but between the front door and the classroom, there&rsquo;s a window of uncertainty no system currently closes.</p>
                     <span class="scene-resolve">&rarr; NaturalPass: verified at the gate, parent notified instantly</span>
                 </div>
-                <div class="scene-card vellum has-hover-img glow-card">
+                <div class="scene-card vellum has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?w=560&h=360&fit=crop" alt="City skyline at night" loading="lazy"></div>
                     <div class="scene-time">10:30 PM &middot; 8,000 km away</div>
                     <p class="scene-quote">&ldquo;I just want to know he&rsquo;s back in his room.&rdquo;</p>
@@ -932,10 +877,10 @@
                 </ul>
             </div>
             <div class="badge-grid">
-                <div class="c-badge glow-card"><div class="c-icon">&#x1F6E1;&#xFE0F;</div><h4>UK GDPR</h4><p>Article 9 compliant</p></div>
-                <div class="c-badge glow-card"><div class="c-icon">&#x1F4CB;</div><h4>DPIA</h4><p>Pre-completed template</p></div>
-                <div class="c-badge glow-card"><div class="c-icon">&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;</div><h4>Parental Consent</h4><p>Section 26 aligned</p></div>
-                <div class="c-badge glow-card"><div class="c-icon">&#x1F3EB;</div><h4>ICO Guidance</h4><p>Best practice followed</p></div>
+                <div class="c-badge"><div class="c-icon">&#x1F6E1;&#xFE0F;</div><h4>UK GDPR</h4><p>Article 9 compliant</p></div>
+                <div class="c-badge"><div class="c-icon">&#x1F4CB;</div><h4>DPIA</h4><p>Pre-completed template</p></div>
+                <div class="c-badge"><div class="c-icon">&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;</div><h4>Parental Consent</h4><p>Section 26 aligned</p></div>
+                <div class="c-badge"><div class="c-icon">&#x1F3EB;</div><h4>ICO Guidance</h4><p>Best practice followed</p></div>
             </div>
         </div>
     </section>
@@ -946,15 +891,15 @@
             <div class="section-tag"><div class="tag-line"></div><span>Who It&rsquo;s For</span></div>
             <h2 class="section-title">Designed for schools that take safeguarding seriously</h2>
             <div class="audience-grid">
-                <div class="audience-card has-hover-img glow-card">
+                <div class="audience-card has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=560&h=360&fit=crop" alt="British boarding school" loading="lazy"></div>
                     <div class="emoji">&#x1F3EB;</div><h3>Boarding Schools</h3><p>Verify student presence at evening check-ins, dining halls, and house entries. Give parents abroad real-time peace of mind.</p>
                 </div>
-                <div class="audience-card has-hover-img glow-card">
+                <div class="audience-card has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=560&h=360&fit=crop" alt="International school students" loading="lazy"></div>
                     <div class="emoji">&#x1F30D;</div><h3>International Schools</h3><p>With students from around the world, parents need assurance their children are safe. NaturalPass bridges the distance.</p>
                 </div>
-                <div class="audience-card has-hover-img glow-card">
+                <div class="audience-card has-hover-img">
                     <div class="hover-img-popup"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=560&h=360&fit=crop" alt="Modern school building" loading="lazy"></div>
                     <div class="emoji">&#x1F3DB;&#xFE0F;</div><h3>Independent Schools</h3><p>Demonstrate your commitment to cutting-edge safeguarding. Stand out to prospective families with visible, modern security.</p>
                 </div>
